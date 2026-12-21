@@ -1,7 +1,7 @@
 {
-  "name": "CardVault Royal",
-  "short_name": "CardVault",
-  "description": "Private Business Card Wallet, 3D Flip Viewer, QR Pass & Contact Manager (Zero AI).",
+  "name": "CardVault AI Royal",
+  "short_name": "CardVault AI",
+  "description": "AI-powered Business Card Scanner with Auto Perspective Crop, Voice Notes, Smart Assistant, 3D Flip Wallet & Digital QR Pass.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,11 @@
   "background_color": "#0D0617",
   "theme_color": "#0D0617",
   "lang": "en",
-  "categories": ["business", "productivity", "utilities"],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -38,16 +42,48 @@
   ],
   "shortcuts": [
     {
-      "name": "Add Card",
-      "short_name": "Add",
-      "url": "./index.html#add",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "name": "AI Card Scan",
+      "short_name": "AI Scan",
+      "url": "./index.html#aiscan",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "My QR",
+      "name": "Batch Scan",
+      "short_name": "Batch",
+      "url": "./index.html#batch",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ask AI Vault",
+      "short_name": "Ask AI",
+      "url": "./index.html#chat",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "My QR Pass",
       "short_name": "My QR",
       "url": "./index.html#qr",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
