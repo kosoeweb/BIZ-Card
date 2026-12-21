@@ -1,83 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CardVault Royal</title>
-
-  <!-- PWA & iPhone Home Screen App Configuration -->
-  <meta name="theme-color" content="#0D0617" />
-  <meta name="background-color" content="#0D0617" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CardVault" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="description" content="Private luxury business card wallet, 3D flip viewer, QR pass and contact manager." />
-
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
-
-  <!-- Fonts (gracefully falls back on iOS/offline) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body>
-
-  <!-- ================================================================
-       FIREBASE CONFIG — Deploy မလုပ်ခင် ဤနေရာတွင် ကိုယ်ပိုင် Config ထည့်ပါ
-       Replace placeholder values with your Firebase Web App config.
-       (While placeholders remain, app runs safely in Local IndexedDB mode.)
-       ================================================================ -->
-  <script>
-    window.FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCnQcsv8TekFkOyOPnb3UWZytPq7zBxLfI",
-  authDomain: "my-apps-a87a3.firebaseapp.com",
-  projectId: "my-apps-a87a3",
-  storageBucket: "my-apps-a87a3.firebasestorage.app",
-  messagingSenderId: "880270085984",
-  appId: "1:880270085984:web:d65a0c381172def3af1805"
-};
-  </script>
-
-  <!-- Main Mobile-First App Shell -->
-  <div id="app-shell">
-
-    <!-- Clean Luxury Header (No Config/Settings Clutter) -->
-    <header class="app-header">
-      <div class="brand-group">
-        <div class="brand-emblem" aria-hidden="true">
-          <img src="./icons/favicon-32.png" alt="" width="30" height="30" />
+        </button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="my">မြန်မာ</button>
         </div>
-        <div class="brand-meta">
-          <div class="brand-title-row">
-            <span class="brand-name">CardVault</span>
-            <span class="brand-pill" id="brand-badge">ROYAL</span>
-          </div>
-          <button type="button" class="sync-status-btn" id="sync-status-btn" aria-label="Sync status">
-            <span class="status-dot" id="status-dot"></span>
-            <span class="status-label" id="status-label">Local</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="my">မြန်မာ</button>
       </div>
     </header>
+
+    <!-- PWA Update Banner -->
+    <div id="sw-update-bar" class="update-banner hidden">
+      <span id="sw-update-text"></span>
+      <button type="button" class="btn btn-gold btn-sm" id="sw-update-btn"></button>
+    </div>
 
     <!-- Main Scrollable Viewport -->
     <main id="main-content" class="main-content">
 
       <!-- ============ TAB 1: CARDS WALLET ============ -->
       <section id="tab-cards" class="tab-panel active" aria-label="Cards">
-        <!-- Active Event Quick-Tag Banner (shown when set) -->
         <div id="active-event-bar" class="event-banner hidden">
           <div class="event-banner-left">
             <svg viewBox="0 0 24 24" class="icon-sm"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
@@ -85,6 +24,13 @@
           </div>
           <button type="button" id="clear-active-event-btn" class="icon-btn-tiny" aria-label="Clear event">✕</button>
         </div>
+
+        <!-- Due Follow-up Compact Strip -->
+        <button type="button" id="cards-fu-strip" class="fu-strip-btn hidden">
+          <span class="fu-strip-dot"></span>
+          <span id="cards-fu-strip-text"></span>
+          <span class="hub-chev">›</span>
+        </button>
 
         <!-- Search & View Controls -->
         <div class="search-row">
@@ -98,19 +44,33 @@
           </button>
         </div>
 
-        <!-- Tag Filter Chips + Sort -->
+        <!-- Filter Chips + Sort -->
         <div class="filter-bar">
           <div id="filter-chips" class="chips-scroll"></div>
           <select id="sort-select" class="sort-select" aria-label="Sort cards"></select>
         </div>
 
-        <!-- Wallet Header Count -->
+        <!-- Count + Flip Hint + Batch Select Toggle -->
         <div class="wallet-meta-row">
           <span id="cards-count-label" class="muted-small"></span>
-          <span id="flip-hint-label" class="gold-hint"></span>
+          <div class="row-gap">
+            <span id="flip-hint-label" class="gold-hint"></span>
+            <button type="button" id="select-mode-btn" class="mini-pill-btn"></button>
+          </div>
         </div>
 
-        <!-- Cards Container (3D Grid or Compact List) -->
+        <!-- Bulk Action Bar (visible in Select Mode) -->
+        <div id="bulk-bar" class="bulk-bar hidden">
+          <span id="bulk-count-label" class="gold-text-sm"></span>
+          <div class="row-gap">
+            <button type="button" class="mini-pill-btn" id="bulk-tag-btn"></button>
+            <button type="button" class="mini-pill-btn" id="bulk-vcf-btn"></button>
+            <button type="button" class="mini-pill-btn" id="bulk-xlsx-btn"></button>
+            <button type="button" class="mini-pill-btn danger-pill" id="bulk-del-btn"></button>
+          </div>
+        </div>
+
+        <!-- Cards Container (3D Flip Grid or List) -->
         <div id="cards-container" class="cards-grid"></div>
 
         <!-- Empty State -->
@@ -121,38 +81,37 @@
           <h3 id="empty-title"></h3>
           <p id="empty-desc"></p>
           <div class="empty-actions">
-            <button type="button" class="btn btn-gold" id="empty-add-btn"></button>
+            <button type="button" class="btn btn-ai" id="empty-add-btn"></button>
             <button type="button" class="btn btn-outline" id="empty-sample-btn"></button>
           </div>
         </div>
       </section>
 
-      <!-- ============ TAB 2: FOLLOW-UPS / REMINDERS ============ -->
-      <section id="tab-followups" class="tab-panel" aria-label="Follow-ups">
-        <div class="hero-strip">
+      <!-- ============ TAB 2: ASK MY VAULT (AI ASSISTANT CHAT) ============ -->
+      <section id="tab-chat" class="tab-panel" aria-label="AI Assistant">
+        <div class="hero-strip compact-hero">
           <div>
-            <h2 id="followups-title" class="section-heading"></h2>
-            <p id="followups-subtitle" class="muted-small"></p>
+            <h2 id="chat-title" class="section-heading"></h2>
+            <p id="chat-subtitle" class="muted-small"></p>
           </div>
-          <div class="hero-badge-icon">
-            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
+          <button type="button" class="btn btn-ghost-gold btn-sm" id="chat-clear-btn"></button>
         </div>
 
-        <div class="seg-tabs" id="followup-filter-tabs">
-          <button type="button" class="seg-btn active" data-fu="pending" id="fu-tab-pending"></button>
-          <button type="button" class="seg-btn" data-fu="overdue" id="fu-tab-overdue"></button>
-          <button type="button" class="seg-btn" data-fu="done" id="fu-tab-done"></button>
+        <div id="chat-budget-warn" class="tip-box warn-box hidden"></div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div id="chat-empty-prompts" class="chat-prompts-wrap">
+          <div class="ai-orb" aria-hidden="true">✦</div>
+          <h3 id="chat-empty-title"></h3>
+          <p id="chat-empty-desc" class="muted-small center-text"></p>
+          <div id="chat-prompt-chips" class="chat-prompt-chips"></div>
         </div>
 
-        <div id="followups-list" class="stack-list"></div>
-        <div id="followups-empty" class="empty-state compact hidden">
-          <div class="empty-icon">
-            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 id="fu-empty-title"></h3>
-          <p id="fu-empty-desc"></p>
-        </div>
+        <form id="chat-form" class="chat-composer">
+          <input type="text" id="chat-input" class="input-field" autocomplete="off" />
+          <button type="submit" class="btn btn-ai btn-sm" id="chat-send-btn"></button>
+        </form>
       </section>
 
       <!-- ============ TAB 3: MY QR DIGITAL PASS ============ -->
@@ -165,10 +124,8 @@
           <button type="button" class="btn btn-sm btn-outline" id="new-profile-btn"></button>
         </div>
 
-        <!-- Profile Switcher Pills -->
         <div id="profile-pills" class="chips-scroll profile-pills"></div>
 
-        <!-- Luxury Digital Pass Card -->
         <div class="qr-pass-card">
           <div class="qr-pass-glow"></div>
           <div class="qr-pass-header">
@@ -190,7 +147,9 @@
           <div class="qr-stage">
             <div id="myqr-code-box" class="qr-code-box"></div>
             <div id="qr-center-mark" class="qr-center-mark" aria-hidden="true">
-              <img src="./icons/favicon-32.png" alt="" width="28" height="28" />
+              <img src="./icons/icon-192.png" alt="" width="32" height="32"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 24 24" style="display:none;width:22px;height:22px;stroke:#1B0D32;fill:#D4AF37;stroke-width:1.2;"><path d="M3 17l-1-9 5.5 4L12 5l4.5 7L22 8l-1 9H3zm0 2h18v2H3v-2z"/></svg>
             </div>
           </div>
 
@@ -213,16 +172,16 @@
         </div>
       </section>
 
-      <!-- ============ TAB 4: HUB (STATS, TEMPLATES, DATA, ACCOUNT) ============ -->
+      <!-- ============ TAB 4: HUB (CLOUD, AI, ANALYTICS, TOOLS, BACKUPS) ============ -->
       <section id="tab-hub" class="tab-panel" aria-label="Hub">
-        <div class="hero-strip">
+        <div class="hero-strip compact-hero">
           <div>
             <h2 id="hub-title" class="section-heading"></h2>
             <p id="hub-subtitle" class="muted-small"></p>
           </div>
         </div>
 
-        <!-- Account / Cloud Sync Card (Clean End-User Sign-In ONLY) -->
+        <!-- Account / Cloud Sync Card -->
         <div class="glass-card account-card">
           <div class="account-top">
             <div class="account-avatar" id="account-avatar">
@@ -237,17 +196,80 @@
           <div class="account-actions" id="account-actions"></div>
         </div>
 
+        <!-- OpenAI Studio & Key Card (Key stays strictly on this device!) -->
+        <div class="glass-card ai-hub-card">
+          <div class="ai-hub-head">
+            <div class="ai-hub-title-wrap">
+              <span class="ai-spark-badge" aria-hidden="true">✦</span>
+              <div>
+                <h4 class="card-subhead" id="hub-ai-title" style="margin:0;"></h4>
+                <p class="muted-small" id="hub-ai-sub"></p>
+              </div>
+            </div>
+            <span class="pill-status" id="hub-ai-status-pill"></span>
+          </div>
+
+          <div id="hub-ai-proxy-note" class="tip-box hidden mt-8"></div>
+
+          <div id="hub-ai-key-controls" class="form-grid mt-12">
+            <div class="field-group">
+              <label for="ai-key-input" id="lbl-ai-key"></label>
+              <div class="key-input-row">
+                <input type="password" id="ai-key-input" class="input-field" autocomplete="off" spellcheck="false" />
+                <button type="button" class="sq-icon-btn" id="ai-key-eye-btn" aria-label="Toggle visibility">
+                  <svg viewBox="0 0 24 24" class="icon-sm"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="ai-model-select" id="lbl-ai-model"></label>
+              <select id="ai-model-select" class="input-field"></select>
+            </div>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="ai-rate-input" id="lbl-ai-rate"></label>
+                <input type="number" id="ai-rate-input" class="input-field" min="500" max="20000" step="50" />
+              </div>
+              <div class="field-group">
+                <label for="ai-budget-input" id="lbl-ai-budget"></label>
+                <input type="number" id="ai-budget-input" class="input-field" min="0" max="500" step="1" />
+              </div>
+            </div>
+            <div class="row-gap">
+              <button type="button" class="btn btn-gold btn-sm" id="ai-save-btn"></button>
+              <button type="button" class="btn btn-outline btn-sm" id="ai-test-btn"></button>
+              <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="ai-clear-btn"></button>
+            </div>
+            <p class="ai-privacy-note" id="ai-privacy-note"></p>
+          </div>
+
+          <div class="ai-usage-strip mt-8">
+            <span id="ai-usage-text" class="muted-small"></span>
+            <button type="button" class="link-btn" id="ai-usage-reset-btn"></button>
+          </div>
+        </div>
+
         <!-- Analytics Stats -->
         <div class="stats-grid" id="hub-stats-grid"></div>
-        <div class="glass-card" id="hub-tag-chart-card">
+        <div class="glass-card">
           <h4 class="card-subhead" id="hub-tag-chart-title"></h4>
           <div id="hub-tag-bars" class="tag-bars"></div>
         </div>
+        <div class="glass-card" id="hub-ind-card">
+          <h4 class="card-subhead" id="hub-ind-chart-title"></h4>
+          <div id="hub-ind-bars" class="tag-bars"></div>
+        </div>
 
-        <!-- Quick Tools Row -->
+        <!-- Smart Tools -->
         <div class="glass-card">
           <h4 class="card-subhead" id="hub-tools-title"></h4>
           <div class="hub-list">
+            <button type="button" class="hub-row-btn" id="hub-fu-btn">
+              <span class="hub-row-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <span class="hub-row-text"><strong id="hub-fu-label"></strong><small id="hub-fu-desc"></small></span>
+              <span id="hub-fu-badge" class="count-badge hidden">0</span>
+              <span class="hub-chev">›</span>
+            </button>
             <button type="button" class="hub-row-btn" id="hub-event-btn">
               <span class="hub-row-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
               <span class="hub-row-text"><strong id="hub-event-label"></strong><small id="hub-event-desc"></small></span>
@@ -267,6 +289,16 @@
             <button type="button" class="hub-row-btn" id="hub-digital-maker-btn">
               <span class="hub-row-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4M16 10h1v4h-1z"/></svg></span>
               <span class="hub-row-text"><strong id="hub-maker-label"></strong><small id="hub-maker-desc"></small></span>
+              <span class="hub-chev">›</span>
+            </button>
+            <button type="button" class="hub-row-btn" id="hub-print-dir-btn">
+              <span class="hub-row-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+              <span class="hub-row-text"><strong id="hub-print-label"></strong><small id="hub-print-desc"></small></span>
+              <span class="hub-chev">›</span>
+            </button>
+            <button type="button" class="hub-row-btn" id="hub-pin-btn">
+              <span class="hub-row-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="hub-row-text"><strong id="hub-pin-label"></strong><small id="hub-pin-desc"></small></span>
               <span class="hub-chev">›</span>
             </button>
           </div>
@@ -316,17 +348,20 @@
           </div>
           <div class="storage-bar-track"><div id="hub-storage-fill" class="storage-bar-fill"></div></div>
           <p id="hub-storage-desc" class="muted-small mt-6"></p>
-
           <div class="row-gap mt-12">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="hub-load-sample-btn"></button>
             <button type="button" class="btn btn-danger-ghost btn-sm" id="hub-clear-all-btn"></button>
           </div>
         </div>
 
-        <!-- Install Hint on iPhone Safari (only visible when NOT standalone) -->
+        <!-- Install Hint on iPhone Safari (only when NOT installed) -->
         <div id="ios-install-hint" class="glass-card ios-hint hidden">
           <div class="ios-hint-icon">
-            <img src="./icons/apple-touch-icon.png" alt="CardVault" width="44" height="44" />
+            <img src="./icons/apple-touch-icon.png" alt="CardVault" width="44" height="44"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;width:44px;height:44px;border-radius:11px;background:#1B0D32;border:1px solid rgba(246,215,130,0.42);align-items:center;justify-content:center;">
+              <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:#F6D782;fill:#F6D782;stroke-width:1.2;"><path d="M3 17l-1-9 5.5 4L12 5l4.5 7L22 8l-1 9H3zm0 2h18v2H3v-2z"/></svg>
+            </div>
           </div>
           <div class="ios-hint-body">
             <strong id="ios-hint-title"></strong>
@@ -334,21 +369,17 @@
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- Floating Bottom Navigation Bar with Glowing Gold Add FAB -->
+    <!-- Floating Bottom Navigation Bar -->
     <nav class="bottom-nav" aria-label="Primary Navigation">
       <button type="button" class="nav-item active" data-tab="cards">
         <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
         <span id="nav-cards"></span>
       </button>
-      <button type="button" class="nav-item" data-tab="followups">
-        <span class="nav-icon-wrap">
-          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span id="nav-fu-badge" class="nav-badge hidden">0</span>
-        </span>
-        <span id="nav-followups"></span>
+      <button type="button" class="nav-item" data-tab="chat">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+        <span id="nav-chat"></span>
       </button>
       <button type="button" class="nav-fab" id="fab-add-btn" aria-label="Add Card">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -365,7 +396,7 @@
   </div>
 
   <!-- ================================================================
-       MODALS & BOTTOM SHEETS
+       MODALS & FULL-SCREEN SHEETS
        ================================================================ -->
 
   <!-- 1. Add Method Action Sheet -->
@@ -377,13 +408,23 @@
         <button type="button" class="close-btn" data-close="add-sheet-modal">✕</button>
       </div>
       <div class="action-sheet-grid">
+        <button type="button" class="sheet-tile sheet-tile-ai" id="add-opt-ai-scan">
+          <span class="sheet-tile-icon gold-spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></span>
+          <strong id="opt-ai-title"></strong>
+          <small id="opt-ai-desc"></small>
+        </button>
+        <button type="button" class="sheet-tile sheet-tile-ai" id="add-opt-batch">
+          <span class="sheet-tile-icon purple"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="10" rx="2"/><rect x="7" y="7" width="14" height="10" rx="2"/><path d="M7 21h14"/></svg></span>
+          <strong id="opt-batch-title"></strong>
+          <small id="opt-batch-desc"></small>
+        </button>
         <button type="button" class="sheet-tile" id="add-opt-photo">
           <span class="sheet-tile-icon gold"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
           <strong id="opt-photo-title"></strong>
           <small id="opt-photo-desc"></small>
         </button>
         <button type="button" class="sheet-tile" id="add-opt-smartpaste">
-          <span class="sheet-tile-icon purple"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span>
+          <span class="sheet-tile-icon amber"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span>
           <strong id="opt-paste-title"></strong>
           <small id="opt-paste-desc"></small>
         </button>
@@ -403,7 +444,7 @@
           <small id="opt-vcf-desc"></small>
         </button>
         <button type="button" class="sheet-tile" id="add-opt-maker">
-          <span class="sheet-tile-icon amber"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4"/></svg></span>
+          <span class="sheet-tile-icon gold"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4"/></svg></span>
           <strong id="opt-maker-title"></strong>
           <small id="opt-maker-desc"></small>
         </button>
@@ -411,7 +452,65 @@
     </div>
   </div>
 
-  <!-- 2. Card Editor / Add Form Modal -->
+  <!-- 2. Follow-ups Full-Screen Modal (via Header Bell or Hub or Cards Strip) -->
+  <div id="followups-modal" class="modal-backdrop hidden" data-close="followups-modal">
+    <div class="modal-full">
+      <div class="modal-topbar">
+        <button type="button" class="close-btn" data-close="followups-modal">✕</button>
+        <h3 id="followups-title"></h3>
+        <span></span>
+      </div>
+      <div class="modal-body">
+        <p id="followups-subtitle" class="muted-small mb-12"></p>
+        <div class="seg-tabs" id="followup-filter-tabs">
+          <button type="button" class="seg-btn active" data-fu="pending" id="fu-tab-pending"></button>
+          <button type="button" class="seg-btn" data-fu="overdue" id="fu-tab-overdue"></button>
+          <button type="button" class="seg-btn" data-fu="done" id="fu-tab-done"></button>
+        </div>
+        <div id="followups-list" class="stack-list"></div>
+        <div id="followups-empty" class="empty-state compact hidden">
+          <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3 id="fu-empty-title"></h3>
+          <p id="fu-empty-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Batch AI Card Scanner Modal -->
+  <div id="batch-modal" class="modal-backdrop hidden" data-close="batch-modal">
+    <div class="modal-full">
+      <div class="modal-topbar">
+        <button type="button" class="close-btn" data-close="batch-modal">✕</button>
+        <h3 id="batch-title"></h3>
+        <button type="button" class="btn btn-outline btn-sm" id="batch-clear-btn"></button>
+      </div>
+      <div class="modal-body">
+        <p class="tip-box" id="batch-desc"></p>
+        <div class="form-grid">
+          <button type="button" class="btn btn-outline w-full" id="batch-pick-btn"></button>
+          <input type="file" id="batch-file-input" accept="image/*" multiple hidden />
+          <input type="text" id="batch-tag-input" class="input-field" />
+          <label class="switch-row">
+            <input type="checkbox" id="batch-autocrop-toggle" checked />
+            <span class="switch-slider"></span>
+            <span id="batch-autocrop-lbl" class="muted-small"></span>
+          </label>
+          <div class="progress-wrap hidden" id="batch-progress-wrap">
+            <div class="storage-bar-track"><div class="storage-bar-fill" id="batch-progress-fill" style="width:0%"></div></div>
+            <span id="batch-progress-text" class="muted-small mt-4" style="display:block;text-align:center;"></span>
+          </div>
+          <div class="row-gap">
+            <button type="button" class="btn btn-ai" id="batch-start-btn" style="flex:1"></button>
+            <button type="button" class="btn btn-danger-ghost hidden" id="batch-stop-btn"></button>
+          </div>
+        </div>
+        <div id="batch-queue-list" class="stack-list mt-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Card Form / Editor Modal -->
   <div id="card-form-modal" class="modal-backdrop hidden" data-close="card-form-modal">
     <div class="modal-full">
       <div class="modal-topbar">
@@ -420,7 +519,6 @@
         <button type="button" class="btn btn-gold btn-sm" id="card-save-btn"></button>
       </div>
       <div class="modal-body">
-        <!-- Dual-side Card Photo Capture -->
         <div class="dual-photo-row">
           <div class="photo-slot" id="slot-front">
             <img id="preview-front" class="slot-img hidden" alt="Front" />
@@ -456,8 +554,15 @@
         <input type="file" id="back-cam-input" accept="image/*" capture="environment" hidden />
         <input type="file" id="back-gal-input" accept="image/*" hidden />
 
-        <!-- Helper Row: Smart Paste & Generate Digital Card -->
+        <div class="ai-extract-bar">
+          <button type="button" class="btn btn-ai w-full" id="form-ai-scan-btn">
+            <svg viewBox="0 0 24 24" class="icon-sm"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+            <span id="form-ai-scan-label"></span>
+          </button>
+          <p id="form-ai-meta" class="ai-meta-line hidden"></p>
+        </div>
         <div class="form-helper-row">
+          <button type="button" class="btn btn-outline btn-sm" id="form-enrich-btn"></button>
           <button type="button" class="btn btn-outline btn-sm" id="form-open-paste-btn"></button>
           <button type="button" class="btn btn-outline btn-sm" id="form-gen-front-btn"></button>
         </div>
@@ -467,27 +572,53 @@
             <label for="f-name" id="lbl-name"></label>
             <input type="text" id="f-name" required />
           </div>
+          <div class="field-group">
+            <label for="f-name-alt" id="lbl-name-alt"></label>
+            <input type="text" id="f-name-alt" />
+          </div>
           <div class="field-row-2">
             <div class="field-group">
               <label for="f-title" id="lbl-title"></label>
               <input type="text" id="f-title" />
             </div>
             <div class="field-group">
+              <label for="f-dept" id="lbl-dept"></label>
+              <input type="text" id="f-dept" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
               <label for="f-company" id="lbl-company"></label>
               <input type="text" id="f-company" />
+            </div>
+            <div class="field-group">
+              <label for="f-industry" id="lbl-industry"></label>
+              <input type="text" id="f-industry" />
             </div>
           </div>
           <div class="field-group">
             <label for="f-phones" id="lbl-phones"></label>
             <input type="text" id="f-phones" />
           </div>
-          <div class="field-group">
-            <label for="f-email" id="lbl-email"></label>
-            <input type="email" id="f-email" inputmode="email" />
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="f-viber" id="lbl-viber"></label>
+              <input type="text" id="f-viber" />
+            </div>
+            <div class="field-group">
+              <label for="f-email" id="lbl-email"></label>
+              <input type="email" id="f-email" inputmode="email" />
+            </div>
           </div>
-          <div class="field-group">
-            <label for="f-website" id="lbl-website"></label>
-            <input type="url" id="f-website" inputmode="url" />
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="f-website" id="lbl-website"></label>
+              <input type="url" id="f-website" inputmode="url" />
+            </div>
+            <div class="field-group">
+              <label for="f-social" id="lbl-social"></label>
+              <input type="text" id="f-social" />
+            </div>
           </div>
           <div class="field-group">
             <label for="f-address" id="lbl-address"></label>
@@ -525,10 +656,23 @@
           </label>
         </form>
       </div>
+
+      <!-- Royal Gold AI Scanning Laser Overlay -->
+      <div id="ai-scan-overlay" class="ai-overlay hidden" role="status" aria-live="polite">
+        <div class="ai-overlay-box">
+          <div class="ai-scanner-anim">
+            <div class="ai-card-wire"></div>
+            <div class="ai-laser-beam"></div>
+          </div>
+          <h4 id="ai-overlay-title"></h4>
+          <p id="ai-overlay-sub" class="muted-small"></p>
+          <button type="button" class="btn btn-outline btn-sm mt-12" id="ai-overlay-cancel-btn"></button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 3. Crop & Enhance Studio Modal -->
+  <!-- 5. Auto 4-Corner Perspective Crop & Enhance Studio -->
   <div id="crop-modal" class="modal-backdrop hidden">
     <div class="modal-full">
       <div class="modal-topbar">
@@ -537,39 +681,41 @@
         <button type="button" class="btn btn-gold btn-sm" id="crop-apply-btn"></button>
       </div>
       <div class="crop-body">
-        <div class="crop-viewport" id="crop-viewport">
+        <div class="crop-viewport perspective-vp" id="crop-viewport">
           <canvas id="crop-canvas"></canvas>
-          <div class="crop-frame-overlay" aria-hidden="true"></div>
         </div>
         <p class="muted-small center-text" id="crop-drag-hint"></p>
 
         <div class="crop-tools-row">
+          <button type="button" class="btn btn-outline btn-sm" id="crop-autodetect-btn"></button>
           <button type="button" class="btn btn-outline btn-sm" id="crop-rot-left">↺ 90°</button>
           <button type="button" class="btn btn-outline btn-sm" id="crop-rot-right">↻ 90°</button>
-          <button type="button" class="btn btn-outline btn-sm" id="crop-auto-btn"></button>
-          <button type="button" class="btn btn-outline btn-sm" id="crop-bw-btn"></button>
+          <button type="button" class="btn btn-outline btn-sm crop-cmp-btn" id="crop-compare-btn"></button>
           <button type="button" class="btn btn-outline btn-sm" id="crop-reset-btn"></button>
+        </div>
+
+        <div class="crop-filters-row">
+          <button type="button" class="style-pill crop-filter-btn" data-cfilter="orig" id="cf-orig"></button>
+          <button type="button" class="style-pill crop-filter-btn active" data-cfilter="auto" id="cf-auto"></button>
+          <button type="button" class="style-pill crop-filter-btn" data-cfilter="magic" id="cf-magic"></button>
+          <button type="button" class="style-pill crop-filter-btn" data-cfilter="bw" id="cf-bw"></button>
         </div>
 
         <div class="sliders-box">
           <div class="slider-row">
-            <span id="lbl-zoom"></span>
-            <input type="range" id="crop-zoom" min="0.6" max="3.5" step="0.02" value="1" />
-          </div>
-          <div class="slider-row">
             <span id="lbl-brightness"></span>
-            <input type="range" id="crop-brightness" min="60" max="150" step="1" value="100" />
+            <input type="range" id="crop-brightness" min="65" max="145" step="1" value="102" />
           </div>
           <div class="slider-row">
             <span id="lbl-contrast"></span>
-            <input type="range" id="crop-contrast" min="70" max="180" step="1" value="100" />
+            <input type="range" id="crop-contrast" min="70" max="175" step="1" value="104" />
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 4. Smart Paste Regex Parser Modal (Pairs with iPhone Live Text) -->
+  <!-- 6. Smart Paste Modal -->
   <div id="smart-paste-modal" class="modal-backdrop hidden" data-close="smart-paste-modal">
     <div class="bottom-sheet tall-sheet">
       <div class="sheet-handle"></div>
@@ -581,7 +727,8 @@
       <textarea id="paste-raw-input" rows="5" class="paste-area"></textarea>
       <div class="row-gap mt-8">
         <button type="button" class="btn btn-outline btn-sm" id="paste-clipboard-btn"></button>
-        <button type="button" class="btn btn-gold btn-sm" id="paste-parse-btn"></button>
+        <button type="button" class="btn btn-outline btn-sm" id="paste-parse-btn"></button>
+        <button type="button" class="btn btn-ai btn-sm" id="paste-ai-parse-btn"></button>
       </div>
       <div id="paste-preview" class="paste-preview hidden"></div>
       <div class="mt-12">
@@ -590,7 +737,7 @@
     </div>
   </div>
 
-  <!-- 5. QR / vCard Scanner Modal (jsQR — iPhone Safari Compatible) -->
+  <!-- 7. QR / vCard Scanner Modal -->
   <div id="qr-scan-modal" class="modal-backdrop hidden">
     <div class="modal-full">
       <div class="modal-topbar">
@@ -611,7 +758,7 @@
     </div>
   </div>
 
-  <!-- 6. Card Detail Modal (3D Flip, Direct Actions, Templates, Notes, Reminders) -->
+  <!-- 8. Card Detail Modal (3D Flip, Voice-to-Note, AI Reply, Reminders) -->
   <div id="card-detail-modal" class="modal-backdrop hidden" data-close="card-detail-modal">
     <div class="modal-full">
       <div class="modal-topbar">
@@ -626,7 +773,6 @@
       </div>
 
       <div class="modal-body" id="detail-body">
-        <!-- Interactive 3D Card Viewer -->
         <div class="detail-card-stage">
           <div class="flip-card detail-flip" id="detail-flip-card">
             <div class="flip-inner">
@@ -641,29 +787,35 @@
           </div>
         </div>
 
-        <!-- Identity Header -->
         <div class="detail-identity">
           <h2 id="detail-name"></h2>
+          <p id="detail-name-alt" class="muted-small"></p>
           <p id="detail-role" class="gold-text-sm"></p>
           <p id="detail-company" class="muted-small"></p>
           <div id="detail-tags" class="tags-wrap mt-6"></div>
         </div>
 
-        <!-- Direct Contact Action Grid -->
         <div class="action-circle-grid" id="detail-actions-grid"></div>
-
-        <!-- Contact Fields Copy List -->
         <div class="glass-card" id="detail-fields-card"></div>
 
-        <!-- Message Templates (Zero AI — Instant Dynamic Substitution) -->
+        <!-- AI Reply Writer & Saved Templates -->
         <div class="glass-card">
           <h4 class="card-subhead" id="detail-tpl-title"></h4>
+          <div class="ai-writer-panel">
+            <div class="field-row-2">
+              <select id="ai-msg-lang" class="input-field"></select>
+              <select id="ai-msg-tone" class="input-field"></select>
+            </div>
+            <input type="text" id="ai-msg-context" class="input-field mt-6" />
+            <button type="button" class="btn btn-ai btn-sm w-full mt-6" id="ai-write-btn"></button>
+          </div>
+          <div class="or-divider"><span id="detail-tpl-or"></span></div>
           <select id="detail-tpl-select" class="input-field"></select>
           <textarea id="detail-tpl-preview" rows="4" class="input-field mt-8"></textarea>
           <div class="tpl-send-row mt-8">
-            <button type="button" class="btn btn-gold btn-sm" id="tpl-wa-btn">WhatsApp</button>
-            <button type="button" class="btn btn-outline btn-sm" id="tpl-viber-btn">Viber</button>
-            <button type="button" class="btn btn-outline btn-sm" id="tpl-sms-btn">SMS</button>
+            <button type="button" class="btn btn-gold btn-sm" id="tpl-wa-btn"></button>
+            <button type="button" class="btn btn-outline btn-sm" id="tpl-viber-btn"></button>
+            <button type="button" class="btn btn-outline btn-sm" id="tpl-sms-btn"></button>
             <button type="button" class="btn btn-outline btn-sm" id="tpl-mail-btn"></button>
             <button type="button" class="btn btn-ghost-gold btn-sm" id="tpl-copy-btn"></button>
           </div>
@@ -683,15 +835,21 @@
           </div>
         </div>
 
-        <!-- Meeting Notes -->
+        <!-- Meeting Notes + AI Voice-to-Note + AI Summarize -->
         <div class="glass-card">
           <h4 class="card-subhead" id="detail-notes-title"></h4>
+          <div class="row-gap mb-8">
+            <button type="button" class="btn btn-outline btn-sm" id="voice-rec-btn">
+              <span class="rec-dot hidden" id="voice-rec-dot"></span>
+              <span id="voice-rec-label"></span>
+            </button>
+            <button type="button" class="btn btn-ai btn-sm" id="ai-summarize-btn"></button>
+          </div>
           <div class="quick-note-chips" id="quick-note-chips"></div>
           <textarea id="detail-notes-input" rows="3" class="input-field mt-6"></textarea>
           <button type="button" class="btn btn-outline btn-sm mt-8" id="detail-notes-save-btn"></button>
         </div>
 
-        <!-- Save / Share / Delete -->
         <div class="detail-footer-actions">
           <button type="button" class="btn btn-outline btn-sm" id="detail-vcf-btn"></button>
           <button type="button" class="btn btn-outline btn-sm" id="detail-share-btn"></button>
@@ -701,7 +859,7 @@
     </div>
   </div>
 
-  <!-- 7. Lightbox Image Zoom Modal -->
+  <!-- 9. Lightbox Image Zoom -->
   <div id="zoom-modal" class="modal-backdrop hidden" data-close="zoom-modal">
     <div class="zoom-container">
       <button type="button" class="zoom-close" data-close="zoom-modal">✕</button>
@@ -709,7 +867,7 @@
     </div>
   </div>
 
-  <!-- 8. Single Card QR Modal -->
+  <!-- 10. Single Card QR Modal -->
   <div id="card-qr-modal" class="modal-backdrop hidden" data-close="card-qr-modal">
     <div class="center-dialog">
       <div class="sheet-header">
@@ -725,7 +883,7 @@
     </div>
   </div>
 
-  <!-- 9. Custom Digital Card PNG Maker Modal -->
+  <!-- 11. 4-Theme Digital Card PNG Maker -->
   <div id="maker-modal" class="modal-backdrop hidden" data-close="maker-modal">
     <div class="bottom-sheet tall-sheet">
       <div class="sheet-handle"></div>
@@ -746,9 +904,10 @@
         </div>
         <input type="text" id="mk-website" class="input-field" />
         <div class="theme-dot-row">
-          <button type="button" class="style-pill active" data-cardstyle="royal" id="mk-st-royal"></button>
-          <button type="button" class="style-pill" data-cardstyle="obsidian" id="mk-st-obsidian"></button>
-          <button type="button" class="style-pill" data-cardstyle="ivory" id="mk-st-ivory"></button>
+          <button type="button" class="style-pill maker-style-btn active" data-cardstyle="royal" id="mk-st-royal"></button>
+          <button type="button" class="style-pill maker-style-btn" data-cardstyle="obsidian" id="mk-st-obsidian"></button>
+          <button type="button" class="style-pill maker-style-btn" data-cardstyle="ivory" id="mk-st-ivory"></button>
+          <button type="button" class="style-pill maker-style-btn" data-cardstyle="emerald" id="mk-st-emerald"></button>
         </div>
         <label class="switch-row">
           <input type="checkbox" id="mk-include-qr" checked />
@@ -763,7 +922,7 @@
     </div>
   </div>
 
-  <!-- 10. My Profile Editor Modal -->
+  <!-- 12. My Profile Editor -->
   <div id="profile-modal" class="modal-backdrop hidden" data-close="profile-modal">
     <div class="bottom-sheet tall-sheet">
       <div class="sheet-handle"></div>
@@ -772,40 +931,16 @@
         <button type="button" class="close-btn" data-close="profile-modal">✕</button>
       </div>
       <form id="profile-form" class="form-grid" novalidate>
-        <div class="field-group">
-          <label for="pf-label" id="lbl-pf-label"></label>
-          <input type="text" id="pf-label" />
-        </div>
-        <div class="field-group">
-          <label for="pf-name" id="lbl-pf-name"></label>
-          <input type="text" id="pf-name" required />
-        </div>
+        <div class="field-group"><label for="pf-label" id="lbl-pf-label"></label><input type="text" id="pf-label" /></div>
+        <div class="field-group"><label for="pf-name" id="lbl-pf-name"></label><input type="text" id="pf-name" required /></div>
         <div class="field-row-2">
-          <div class="field-group">
-            <label for="pf-title" id="lbl-pf-title"></label>
-            <input type="text" id="pf-title" />
-          </div>
-          <div class="field-group">
-            <label for="pf-company" id="lbl-pf-company"></label>
-            <input type="text" id="pf-company" />
-          </div>
+          <div class="field-group"><label for="pf-title" id="lbl-pf-title"></label><input type="text" id="pf-title" /></div>
+          <div class="field-group"><label for="pf-company" id="lbl-pf-company"></label><input type="text" id="pf-company" /></div>
         </div>
-        <div class="field-group">
-          <label for="pf-phone" id="lbl-pf-phone"></label>
-          <input type="tel" id="pf-phone" />
-        </div>
-        <div class="field-group">
-          <label for="pf-email" id="lbl-pf-email"></label>
-          <input type="email" id="pf-email" />
-        </div>
-        <div class="field-group">
-          <label for="pf-website" id="lbl-pf-website"></label>
-          <input type="url" id="pf-website" />
-        </div>
-        <div class="field-group">
-          <label for="pf-address" id="lbl-pf-address"></label>
-          <textarea id="pf-address" rows="2"></textarea>
-        </div>
+        <div class="field-group"><label for="pf-phone" id="lbl-pf-phone"></label><input type="tel" id="pf-phone" /></div>
+        <div class="field-group"><label for="pf-email" id="lbl-pf-email"></label><input type="email" id="pf-email" /></div>
+        <div class="field-group"><label for="pf-website" id="lbl-pf-website"></label><input type="url" id="pf-website" /></div>
+        <div class="field-group"><label for="pf-address" id="lbl-pf-address"></label><textarea id="pf-address" rows="2"></textarea></div>
         <div class="row-gap mt-8">
           <button type="button" class="btn btn-gold" id="pf-save-btn"></button>
           <button type="button" class="btn btn-danger-ghost hidden" id="pf-delete-btn"></button>
@@ -814,7 +949,7 @@
     </div>
   </div>
 
-  <!-- 11. Template Manager Modal -->
+  <!-- 13. Template Manager -->
   <div id="templates-modal" class="modal-backdrop hidden" data-close="templates-modal">
     <div class="modal-full">
       <div class="modal-topbar">
@@ -840,13 +975,13 @@
     </div>
   </div>
 
-  <!-- 12. Duplicate Finder & Merge Modal -->
+  <!-- 14. Duplicates Modal (Exact + AI Semantic Scan) -->
   <div id="duplicates-modal" class="modal-backdrop hidden" data-close="duplicates-modal">
     <div class="modal-full">
       <div class="modal-topbar">
         <button type="button" class="close-btn" data-close="duplicates-modal">✕</button>
         <h3 id="dup-modal-title"></h3>
-        <span></span>
+        <button type="button" class="btn btn-ai btn-sm" id="dup-ai-scan-btn"></button>
       </div>
       <div class="modal-body">
         <div id="dup-list" class="stack-list"></div>
@@ -854,7 +989,7 @@
     </div>
   </div>
 
-  <!-- 13. Phone Picker Modal (when card has multiple phone numbers) -->
+  <!-- 15. Phone Picker -->
   <div id="phone-pick-modal" class="modal-backdrop hidden" data-close="phone-pick-modal">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -866,7 +1001,7 @@
     </div>
   </div>
 
-  <!-- 14. Active Event / Expo Tag Modal -->
+  <!-- 16. Active Event / Bulk Tag Dialog -->
   <div id="event-modal" class="modal-backdrop hidden" data-close="event-modal">
     <div class="center-dialog">
       <div class="sheet-header">
@@ -882,7 +1017,38 @@
     </div>
   </div>
 
-  <!-- 15. End-User Sign-In Modal (Google + Email/Password for iOS PWA reliability) -->
+  <!-- 17. Bulk Tag Modal -->
+  <div id="bulk-tag-modal" class="modal-backdrop hidden" data-close="bulk-tag-modal">
+    <div class="center-dialog">
+      <div class="sheet-header">
+        <h3 id="bulk-tag-title"></h3>
+        <button type="button" class="close-btn" data-close="bulk-tag-modal">✕</button>
+      </div>
+      <input type="text" id="bulk-tag-input" class="input-field" />
+      <div class="row-gap mt-12 end-flex">
+        <button type="button" class="btn btn-outline btn-sm" data-close="bulk-tag-modal" id="bulk-tag-cancel-btn"></button>
+        <button type="button" class="btn btn-gold btn-sm" id="bulk-tag-apply-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18. App Passcode PIN Setup Modal -->
+  <div id="pin-setup-modal" class="modal-backdrop hidden" data-close="pin-setup-modal">
+    <div class="center-dialog">
+      <div class="sheet-header">
+        <h3 id="pin-setup-title"></h3>
+        <button type="button" class="close-btn" data-close="pin-setup-modal">✕</button>
+      </div>
+      <p class="muted-small" id="pin-setup-desc"></p>
+      <input type="password" inputmode="numeric" maxlength="4" id="pin-setup-input" class="input-field mt-12 center-text" style="letter-spacing:8px;font-size:20px" />
+      <div class="row-gap mt-12">
+        <button type="button" class="btn btn-gold btn-sm" id="pin-enable-btn"></button>
+        <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="pin-disable-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19. End-User Sign-In Modal -->
   <div id="auth-modal" class="modal-backdrop hidden" data-close="auth-modal">
     <div class="center-dialog">
       <div class="sheet-header">
@@ -890,10 +1056,8 @@
         <button type="button" class="close-btn" data-close="auth-modal">✕</button>
       </div>
       <p class="muted-small" id="auth-desc"></p>
-
       <button type="button" class="btn btn-gold w-full mt-12" id="auth-google-btn"></button>
       <div class="or-divider"><span id="auth-or-lbl"></span></div>
-
       <form id="auth-email-form" class="form-grid" novalidate>
         <input type="email" id="auth-email" class="input-field" autocomplete="email" />
         <input type="password" id="auth-password" class="input-field" autocomplete="current-password" />
@@ -907,7 +1071,24 @@
     </div>
   </div>
 
-  <!-- 16. Custom Confirm Dialog -->
+  <!-- 20. AI Key Quick Setup Modal -->
+  <div id="ai-setup-modal" class="modal-backdrop hidden" data-close="ai-setup-modal">
+    <div class="center-dialog">
+      <div class="sheet-header">
+        <h3 id="ai-setup-title"></h3>
+        <button type="button" class="close-btn" data-close="ai-setup-modal">✕</button>
+      </div>
+      <p class="muted-small" id="ai-setup-desc"></p>
+      <div class="form-grid mt-12">
+        <input type="password" id="ai-setup-key-input" class="input-field" autocomplete="off" spellcheck="false" placeholder="sk-proj-..." />
+        <select id="ai-setup-model-select" class="input-field"></select>
+        <button type="button" class="btn btn-gold w-full" id="ai-setup-save-btn"></button>
+        <p class="ai-privacy-note" id="ai-setup-privacy"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21. Custom Confirm Dialog -->
   <div id="confirm-modal" class="modal-backdrop hidden">
     <div class="center-dialog">
       <h3 id="confirm-title"></h3>
@@ -919,15 +1100,15 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast / Undo Bar -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Pure Non-AI Client Libraries (QR gen, iOS-compatible QR scan, Excel export) -->
+  <!-- Non-AI Client Libraries (QR Gen, iOS QR Scan, Multi-sheet Excel) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 
-  <!-- Main Modular App (ES Module) -->
-  <script type="module" src="./app.js"></script>
+  <!-- Main Modular Entry -->
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
