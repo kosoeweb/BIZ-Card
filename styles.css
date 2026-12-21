@@ -1576,3 +1576,483 @@ svg {
   text-align: center;
   animation: fadeUp 0.2s ease;
 }
+
+/* ================= OPENAI AI ROYAL EDITION ADDITIONS ================= */
+.btn-ai {
+  background: linear-gradient(135deg, #FFF2C2 0%, #F6D782 40%, #C99A2E 80%, #9F6DF2 135%);
+  color: #160829;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(246, 215, 130, 0.28), 0 0 0 1px rgba(255, 240, 190, 0.55) inset;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ai:active { transform: scale(0.97); }
+.btn-ai:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.sheet-tile-ai {
+  border-color: var(--border-gold);
+  background: linear-gradient(145deg, #2D1652 0%, #1F1038 100%);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.14);
+}
+.sheet-tile-icon.gold-spark {
+  background: linear-gradient(135deg, #FFF0BE 0%, #F6D782 55%, #C8972A 100%);
+  color: #1A0B2E;
+  box-shadow: 0 4px 12px rgba(246, 215, 130, 0.35);
+}
+
+.ai-hub-card {
+  border-color: var(--border-gold);
+  background: linear-gradient(160deg, #22113C 0%, #170B2B 100%);
+}
+.ai-hub-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ai-hub-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.ai-spark-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--gold-grad);
+  color: #1A0B2E;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
+}
+
+.key-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.key-input-row .input-field { flex: 1; }
+
+.ai-privacy-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.ai-usage-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ai-extract-bar {
+  margin-bottom: 10px;
+}
+.ai-meta-line {
+  margin: 6px 2px 0 2px;
+  font-size: 12px;
+  color: var(--ok);
+  text-align: center;
+}
+
+.ai-writer-panel {
+  padding: 11px;
+  border-radius: 14px;
+  background: #21113A;
+  border: 1px solid rgba(246, 215, 130, 0.28);
+}
+
+/* AI Scanning Laser Overlay inside Card Form */
+.ai-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(9, 4, 18, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ai-overlay-box {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: #1B0E31;
+  border: 1.5px solid var(--border-gold);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+.ai-overlay-box h4 {
+  margin: 14px 0 4px 0;
+  color: var(--gold-bright);
+  font-size: 17px;
+}
+.ai-scanner-anim {
+  position: relative;
+  width: 180px;
+  height: 104px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2D1652, #140924);
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+  box-shadow: 0 0 28px rgba(246, 215, 130, 0.22);
+}
+.ai-card-wire {
+  position: absolute;
+  inset: 14px;
+  border-radius: 6px;
+  border: 1px dashed rgba(246, 215, 130, 0.38);
+  background:
+    linear-gradient(90deg, rgba(246, 215, 130, 0.35) 0 40%, transparent 40%) 10px 16px / 95px 10px no-repeat,
+    linear-gradient(90deg, rgba(246, 215, 130, 0.2) 0 100%) 10px 36px / 70px 6px no-repeat,
+    linear-gradient(90deg, rgba(246, 215, 130, 0.16) 0 100%) 10px 50px / 110px 6px no-repeat;
+}
+.ai-laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FFF0BE, #F6D782, transparent);
+  box-shadow: 0 0 16px 3px rgba(246, 215, 130, 0.85);
+  animation: aiLaser 1.65s ease-in-out infinite;
+}
+@keyframes aiLaser {
+  0%, 100% { top: 8%; opacity: 0.7; }
+  50% { top: 88%; opacity: 1; }
+}
+
+/* ================= CARDVAULT AI ROYAL v3.0 ADDITIONS ================= */
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+
+.header-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bell-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #22123B;
+  border: 1px solid var(--border-subtle);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bell-btn svg { width: 19px; height: 19px; }
+.bell-btn:active { border-color: var(--gold); }
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, #2D1652, #432177);
+  border-bottom: 1px solid var(--border-gold);
+  font-size: 13px;
+  color: var(--gold-bright);
+}
+
+.fu-strip-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(248, 113, 113, 0.14), rgba(246, 215, 130, 0.1));
+  border: 1px solid rgba(246, 215, 130, 0.35);
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.fu-strip-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--warn);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+  flex-shrink: 0;
+}
+.fu-strip-btn span:nth-child(2) { flex: 1; }
+
+.mini-pill-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: #23123D;
+  border: 1px solid var(--border-subtle);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+}
+.mini-pill-btn.active { background: var(--gold-grad); color: #1A0B2E; border-color: transparent; }
+.mini-pill-btn.danger-pill { color: #FCA5A5; border-color: rgba(248, 113, 113, 0.38); }
+
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: #24133E;
+  border: 1px solid var(--border-gold);
+}
+
+.wallet-card-item.selected {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px rgba(246, 215, 130, 0.2), var(--shadow-card);
+}
+.select-check {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border-gold);
+  background: #140924;
+  color: #1A0B2E;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800;
+  flex-shrink: 0;
+}
+.select-check.checked { background: var(--gold); border-color: var(--gold); }
+
+/* Perspective Crop Viewport */
+.perspective-vp {
+  aspect-ratio: 4 / 3;
+  max-height: 56dvh;
+  border: 1.5px solid var(--border-gold);
+  cursor: crosshair;
+}
+.crop-filters-row {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.crop-cmp-btn.active {
+  background: var(--gold-grad);
+  color: #1A0B2E;
+  border-color: transparent;
+}
+
+/* AI Assistant Chat Tab */
+.compact-hero { padding: 13px 16px; margin-bottom: 10px; }
+.warn-box { border-color: rgba(248, 113, 113, 0.55); background: rgba(248, 113, 113, 0.12); color: #FECACA; }
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.chat-bubble {
+  max-width: 90%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--gold-grad);
+  color: #1A0B2E;
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+}
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: #201038;
+  border: 1px solid var(--border-gold);
+  color: #FFFFFF;
+  border-bottom-left-radius: 4px;
+}
+.chat-match-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(246, 215, 130, 0.22);
+}
+.chat-match-label { font-size: 11.5px; color: var(--gold); font-weight: 600; }
+.chat-match-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #140924;
+  border: 1px solid rgba(246, 215, 130, 0.28);
+  text-align: left;
+}
+.chat-match-card strong { font-size: 13px; color: #FFFFFF; display: block; }
+.chat-match-card small { font-size: 11.5px; color: var(--text-muted); }
+
+.chat-prompts-wrap {
+  text-align: center;
+  padding: 20px 10px;
+}
+.ai-orb {
+  width: 56px; height: 56px;
+  border-radius: 18px;
+  margin: 0 auto 12px auto;
+  background: var(--gold-grad);
+  color: #1A0B2E;
+  font-size: 26px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 26px rgba(246, 215, 130, 0.35);
+}
+.chat-prompts-wrap h3 { margin: 0 0 6px 0; color: var(--gold-bright); font-size: 17px; }
+.chat-prompt-chips {
+  display: flex; flex-direction: column; gap: 7px;
+  margin-top: 14px;
+}
+.chat-prompt-chip {
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #1E0F36;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-soft);
+  font-size: 13px;
+  text-align: left;
+}
+.chat-prompt-chip:active { border-color: var(--gold); }
+
+.chat-composer {
+  position: sticky;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 6px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(23, 11, 42, 0.96);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+.chat-composer .input-field { flex: 1; padding: 9px 12px; }
+
+/* Batch Scan Queue */
+.batch-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.batch-thumb {
+  width: 60px; height: 36px;
+  border-radius: 7px; object-fit: cover;
+  border: 1px solid var(--border-gold); flex-shrink: 0;
+}
+.batch-meta { flex: 1; min-width: 0; }
+.batch-name { font-size: 13px; font-weight: 600; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.batch-sub { font-size: 11.5px; color: var(--text-muted); }
+.batch-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08); color: var(--text-soft);
+}
+.batch-badge.working { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+.batch-badge.done { background: rgba(52, 211, 153, 0.2); color: var(--ok); }
+.batch-badge.err { background: rgba(248, 113, 113, 0.2); color: var(--danger); }
+
+/* Voice Recording Pulse */
+.rec-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #EF4444;
+  animation: pulseRec 1s ease-in-out infinite;
+}
+@keyframes pulseRec {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.55; }
+}
+
+/* App PIN Lock Screen */
+.pin-lock-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: radial-gradient(circle at 50% 25%, #2B1452 0%, #0D0617 65%, #07030D 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.pin-lock-card { width: 100%; max-width: 320px; text-align: center; }
+.lg-emblem { width: 62px; height: 62px; border-radius: 18px; }
+.pin-lock-card h2 { margin: 0 0 4px 0; font-family: "Playfair Display", "Noto Sans Myanmar", serif; color: var(--gold-bright); }
+.pin-dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0 12px 0; }
+.pin-dots span {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: transparent;
+  transition: background 0.15s;
+}
+.pin-dots span.filled { background: var(--gold); }
+.pin-pad {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  max-width: 260px; margin: 16px auto 0 auto;
+}
+.pin-pad button {
+  height: 62px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 215, 130, 0.25);
+  color: #FFFFFF; font-size: 22px; font-weight: 600;
+}
+.pin-pad button:active { background: var(--gold); color: #1A0B2E; }
+
+/* Toast with Undo Button */
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.toast-act-btn {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-grad);
+  color: #1A0B2E;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dup-reason-pill {
+  display: inline-block;
+  font-size: 10.5px; font-weight: 700;
+  padding: 2px 8px; border-radius: var(--radius-pill);
+  background: rgba(246, 215, 130, 0.16);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+}
+
+.conf-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: var(--radius-pill);
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--ok);
+}
